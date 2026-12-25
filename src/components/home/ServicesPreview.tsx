@@ -57,8 +57,8 @@ export function ServicesPreview() {
           ))}
         </div>
         <p className="text-center mt-5 mx-auto" style={{ maxWidth: '720px' }}>
-          Looking for the best carpenter or furniture maker near you in Pune?
-          RiyaCrafts builds custom wooden furniture, modular furniture and
+          Looking for a reliable carpenter or furniture maker in Pune? Carpenter
+          Pune builds custom wooden furniture, wardrobes, modular kitchens, and
           woodwork for homes and offices across Pune. Get in touch to discuss
           your project.
         </p>

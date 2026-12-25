@@ -7,12 +7,12 @@ import { PortfolioFilters } from '@/components/portfolio/PortfolioFilters';
 import { ProjectGrid } from '@/components/portfolio/ProjectGrid';
 import { CTASection } from '@/components/ui/CTASection';
 
-const pageTitle = 'Wooden Furniture Portfolio in Pune';
+const pageTitle = 'Wooden Furniture Portfolio';
 const pageDescription =
-  'Explore custom wooden furniture and woodwork projects by RiyaCrafts in Pune, Maharashtra. Residential and commercial furniture designed with precision and craft.';
+  'Explore custom wooden furniture, modular kitchens, wardrobes, and woodwork projects by Carpenter Pune across Pune, Maharashtra.';
 
 export const metadata: Metadata = {
-  title: pageTitle, // layout template adds " | RiyaCrafts"
+  title: pageTitle, // layout template adds " | Carpenter Pune"
   description: pageDescription,
   alternates: {
     // Filtered URLs like /portfolio?category=Sofas all point to this one page
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
         url: siteConfig.seo.ogImage,
         width: 1200,
         height: 630,
-        alt: siteConfig.name,
+        alt: `${pageTitle} | ${siteConfig.name}`,
       },
     ],
   },

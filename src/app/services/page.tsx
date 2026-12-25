@@ -7,12 +7,12 @@ import { ProcessSection } from '@/components/home/ProcessSection';
 import { CTASection } from '@/components/ui/CTASection';
 import { generateServiceSchema } from '@/lib/structured-data';
 
-const pageTitle = 'Wooden Furniture & Woodwork Services in Pune';
+const pageTitle = 'Wooden Furniture & Woodwork Services';
 const pageDescription =
-  'Custom wooden furniture and woodwork services in Pune, Maharashtra: residential and commercial furniture, 3D visualization and design consultation.';
+  'Custom wooden furniture, modular kitchens, wardrobes, office woodwork, and 3D visualization across Pune by Carpenter Pune.';
 
 export const metadata: Metadata = {
-  title: pageTitle, // layout template adds " | RiyaCrafts"
+  title: pageTitle, // layout template adds " | Carpenter Pune"
   description: pageDescription,
   alternates: {
     canonical: '/services',
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
         url: siteConfig.seo.ogImage,
         width: 1200,
         height: 630,
-        alt: siteConfig.name,
+        alt: `${pageTitle} | ${siteConfig.name}`,
       },
     ],
   },
@@ -59,10 +59,10 @@ export default function ServicesPage() {
             Our Wooden Furniture &amp; Woodwork Services
           </h1>
           <p className="page-header-subtitle">
-            As a carpenter and furniture maker in Pune, we design and build custom
-            and modular wooden furniture, including bedroom, living room,
-            kitchen and office furniture, for homes and businesses in Pune
-            and across Maharashtra.
+            Carpenter Pune designs and builds custom and modular wooden
+            furniture, including wardrobes, modular kitchens, bedroom, living
+            room, and office woodwork, for homes and businesses across Pune and
+            Maharashtra.
           </p>
         </div>
       </div>

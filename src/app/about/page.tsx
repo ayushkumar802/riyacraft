@@ -4,20 +4,32 @@ import { siteConfig } from '@/config/site';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { CTASection } from '@/components/ui/CTASection';
 import { AnimateOnScroll } from '@/components/ui/AnimateOnScroll';
-import { generatePersonSchema } from '@/lib/structured-data';
+
+const pageTitle = 'About Us';
+const pageDescription =
+  'Learn about Carpenter Pune — our Pune-based carpentry workshop, craftsmanship values, and custom wooden furniture approach for homes and offices.';
 
 export const metadata: Metadata = {
-  title: 'About',
-  description:
-    'Learn about our furniture design studio — our approach, philosophy, and commitment to creating thoughtful, functional furniture for every space.',
+  title: pageTitle, // layout template adds " | Carpenter Pune"
+  description: pageDescription,
   alternates: {
     canonical: '/about',
   },
   openGraph: {
-    title: 'About | ' + siteConfig.name,
-    description:
-      'Learn about our furniture design approach, philosophy, and commitment to craftsmanship.',
-    url: `${siteConfig.url}/about`,
+    type: 'website',
+    locale: 'en_IN',
+    siteName: siteConfig.name,
+    title: `${pageTitle} | ${siteConfig.name}`,
+    description: pageDescription,
+    url: '/about',
+    images: [
+      {
+        url: siteConfig.seo.ogImage,
+        width: 1200,
+        height: 630,
+        alt: `${pageTitle} | ${siteConfig.name}`,
+      },
+    ],
   },
 };
 
@@ -43,20 +55,13 @@ const values = [
 export default function AboutPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(generatePersonSchema()),
-        }}
-      />
-
       <div className="page-header">
         <div className="container">
           <Breadcrumbs items={[{ label: 'About' }]} />
-          <h1 className="page-header-title">About the Studio</h1>
+          <h1 className="page-header-title">About {siteConfig.name}</h1>
           <p className="page-header-subtitle">
-            A furniture design practice built on the belief that good design
-            improves how people live and work.
+            A Pune-based carpentry and custom wooden furniture workshop built on
+            the belief that thoughtful woodwork improves how people live and work.
           </p>
         </div>
       </div>
@@ -86,8 +91,8 @@ export default function AboutPage() {
                   Furniture That Belongs.
                 </h2>
                 <p style={{ fontSize: 'var(--fs-md)', lineHeight: 'var(--lh-relaxed)', color: 'var(--color-secondary)' }}>
-                  {siteConfig.name} is a professional furniture design studio
-                  specializing in custom, residential, and commercial furniture.
+                  {siteConfig.name} is a dedicated carpentry and custom wooden
+                  furniture workshop serving homes and businesses across Pune.
                   We work with clients who value thoughtful design — people who
                   understand that furniture is not just about filling a room, but
                   about shaping how a space feels and functions.

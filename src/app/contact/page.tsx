@@ -4,18 +4,31 @@ import { siteConfig, getWhatsAppUrl } from '@/config/site';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { ContactForm } from '@/components/contact/ContactForm';
 
+const pageTitle = 'Contact Us';
+const pageDescription =
+  'Contact Carpenter Pune for custom wooden furniture, modular kitchens, wardrobes, and residential or commercial woodwork consultations in Pune.';
+
 export const metadata: Metadata = {
-  title: 'Contact',
-  description:
-    'Get in touch with our furniture design studio. Request a consultation, discuss a project, or ask us anything about our custom furniture design services.',
+  title: pageTitle, // layout template adds " | Carpenter Pune"
+  description: pageDescription,
   alternates: {
     canonical: '/contact',
   },
   openGraph: {
-    title: 'Contact | ' + siteConfig.name,
-    description:
-      'Request a consultation or discuss your furniture design project with us.',
-    url: `${siteConfig.url}/contact`,
+    type: 'website',
+    locale: 'en_IN',
+    siteName: siteConfig.name,
+    title: `${pageTitle} | ${siteConfig.name}`,
+    description: pageDescription,
+    url: '/contact',
+    images: [
+      {
+        url: siteConfig.seo.ogImage,
+        width: 1200,
+        height: 630,
+        alt: `${pageTitle} | ${siteConfig.name}`,
+      },
+    ],
   },
 };
 

@@ -1,19 +1,31 @@
 import { siteConfig } from '@/config/site';
 import type { BreadcrumbItem, Service } from '@/types';
 
+const CITY_AREAS = new Set(['Pune', 'Pimpri-Chinchwad']);
+
+function buildAreaServed() {
+  return siteConfig.serviceAreas.map((area) => ({
+    '@type': CITY_AREAS.has(area) ? 'City' : 'Place',
+    name: area,
+  }));
+}
+
 export function generateOrganizationSchema() {
   const sameAs = Object.values(siteConfig.socialLinks).filter(Boolean);
+  const ogImageUrl = siteConfig.seo.ogImage.startsWith('http')
+    ? siteConfig.seo.ogImage
+    : `${siteConfig.url}${siteConfig.seo.ogImage}`;
 
   return {
     '@context': 'https://schema.org',
-    '@type': 'FurnitureStore',
+    '@type': 'HomeAndConstructionBusiness',
     '@id': `${siteConfig.url}/#organization`,
     name: siteConfig.name,
     description: siteConfig.seo.defaultDescription,
     url: siteConfig.url,
     telephone: siteConfig.phone,
     email: siteConfig.email,
-    image: `${siteConfig.url}${siteConfig.seo.ogImage}`,
+    image: ogImageUrl,
     address: {
       '@type': 'PostalAddress',
       // TODO: add streetAddress once you have the real workshop/shop address
@@ -22,10 +34,7 @@ export function generateOrganizationSchema() {
       postalCode: '411001', // Pune main pincode, replace with the exact one later
       addressCountry: 'IN',
     },
-    areaServed: siteConfig.serviceAreas.map((area) => ({
-      '@type': 'City',
-      name: area,
-    })),
+    areaServed: buildAreaServed(),
     openingHoursSpecification: [
       {
         '@type': 'OpeningHoursSpecification',
@@ -119,26 +128,27 @@ export function generateServiceSchema(service: Service) {
     provider: {
       '@id': `${siteConfig.url}/#organization`,
     },
-    areaServed: siteConfig.serviceAreas.map((area) => ({
-      '@type': 'City',
-      name: area,
-    })),
+    areaServed: buildAreaServed(),
     url: `${siteConfig.url}/services`,
   };
 }
 
-// Not used on the home page. Replace "The Designer" with the real name before using it.
-export function generatePersonSchema() {
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export function generateFaqSchema(items: readonly FaqItem[]) {
   return {
     '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: 'The Designer',
-    jobTitle: 'Furniture Designer',
-    description:
-      'Professional furniture designer specializing in custom, residential, and commercial furniture design.',
-    worksFor: {
-      '@id': `${siteConfig.url}/#organization`,
-    },
-    url: `${siteConfig.url}/about`,
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
   };
 }

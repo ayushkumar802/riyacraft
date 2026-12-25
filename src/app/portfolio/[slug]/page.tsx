@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   if (!project) return {};
 
   return {
-    title: `${project.title} | Custom Furniture Design`,
+    title: project.title, // layout template adds " | Carpenter Pune"
     description: project.description.slice(0, 160),
     alternates: {
       canonical: `/portfolio/${project.slug}`,
@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
     openGraph: {
       title: `${project.title} | ${siteConfig.name}`,
       description: project.description.slice(0, 160),
-      url: `${siteConfig.url}/portfolio/${project.slug}`,
+      url: `/portfolio/${project.slug}`,
       images: [
         {
           url: project.coverImage,

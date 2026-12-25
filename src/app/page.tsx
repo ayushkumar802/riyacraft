@@ -7,10 +7,11 @@ import { DesignPhilosophy } from '@/components/home/DesignPhilosophy';
 import { ProcessSection } from '@/components/home/ProcessSection';
 import { WhyChooseUs } from '@/components/home/WhyChooseUs';
 import { Testimonials } from '@/components/home/Testimonials';
+import { PuneServiceAreasAndFaq } from '@/components/home/PuneServiceAreasAndFaq';
 import { HomeCTA } from '@/components/home/HomeCTA';
 
 export const metadata: Metadata = {
-  // "absolute" skips the layout's "%s | RiyaCrafts" template,
+  // "absolute" skips the layout's "%s | Carpenter Pune" template,
   // otherwise the brand name would appear twice in the title.
   title: { absolute: siteConfig.seo.defaultTitle },
   description: siteConfig.seo.defaultDescription,
@@ -29,6 +30,7 @@ export default function HomePage() {
       <ProcessSection />
       <WhyChooseUs />
       <Testimonials />
+      <PuneServiceAreasAndFaq />
       <HomeCTA />
     </>
   );
